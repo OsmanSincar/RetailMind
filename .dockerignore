@@ -1,0 +1,16 @@
+# Only the runtime, tests and build config enter the image.
+**
+!requirements.txt
+!app.py
+!pytest.ini
+!retailmind/
+!retailmind/**
+!tests/
+!tests/**
+!.streamlit/
+!.streamlit/config.toml
+!docker/
+!docker/entrypoint.sh
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/

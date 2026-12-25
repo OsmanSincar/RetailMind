@@ -1,0 +1,11 @@
+# Tested direct dependencies (Python 3.12); transitive dependencies resolved by pip.
+pandas==3.0.2
+numpy==2.5.4
+scikit-learn==1.8.0
+mlxtend==0.25.0
+plotly==7.1.0
+streamlit==1.69.0
+pytest==9.2.0
+openpyxl==3.1.5
+pyarrow==25.0.1
+scipy==1.17.1
