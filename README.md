@@ -109,7 +109,7 @@ python -m pytest -q -m real_data
 python -m pytest -q
 ```
 
-The 21 original integration tests require the real UCI dataset and generated artifacts (7 preparation, 8 mining, 6 dashboard). Five additional dataset-independent unit tests cover ZIP structure validation, undefined metric handling, invalid RFM values, sparse support denominators and Unicode CSV round-trips. Their miniature fixtures are test-only, not analytical data. The CI workflow runs both categories on Python 3.12 in separate jobs; the offline job also builds the Docker image and reruns offline tests inside it. The integration job downloads UCI from its official source and fails visibly if preparation or mining fails.
+The 21 original integration tests require the real UCI dataset and generated artifacts (7 preparation, 8 mining, 6 dashboard). Five additional dataset-independent unit tests cover ZIP structure validation, undefined metric handling, invalid RFM values, sparse support denominators and Unicode CSV round-trips. Their miniature fixtures are test-only, not analytical data. The CI workflow runs both categories on Python 3.12 in separate jobs; the offline job also builds the Docker image and reruns offline tests inside it. The integration job downloads UCI from its official source, runs the 21 real-data tests, starts the Compose dashboard, checks its HTTP health endpoint, and runs the six dashboard tests again inside the running container. It fails visibly if any stage fails.
 
 For a manual data refresh in Docker, stop the app and run:
 
